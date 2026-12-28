@@ -1,0 +1,23 @@
+# Build options. customize.py puts the id from browser.json in here.
+ac_add_options --enable-application=browser
+ac_add_options --target=x86_64-pc-windows-msvc
+ac_add_options --with-app-name=@ID@
+ac_add_options --with-app-basename=@ID@
+ac_add_options --with-branding=browser/branding/@ID@
+
+ac_add_options --enable-bootstrap
+ac_add_options --enable-release
+ac_add_options --enable-optimize
+ac_add_options --enable-rust-simd
+ac_add_options --disable-debug
+ac_add_options --disable-debug-symbols
+ac_add_options --disable-tests
+ac_add_options --disable-crashreporter
+ac_add_options --enable-update-channel=release
+
+# Updates come from this repository, not from Mozilla.
+ac_add_options --disable-updater
+ac_add_options --disable-maintenance-service
+ac_add_options --disable-default-browser-agent
+
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj

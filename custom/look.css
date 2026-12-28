@@ -1,0 +1,11 @@
+/* The look of the window. Change the colors here. */
+:root {
+  --my-frame: #1d1f33;
+  --my-bar: #2a2d4a;
+  --my-text: #eef0ff;
+  --my-accent: #ff9d5c;
+}
+#navigator-toolbox, #TabsToolbar { background: var(--my-frame) !important; color: var(--my-text) !important; }
+#nav-bar { background: var(--my-bar) !important; color: var(--my-text) !important; }
+.tab-background[selected] { background: var(--my-bar) !important; border-top: 2px solid var(--my-accent) !important; }
+.tab-label { color: var(--my-text) !important; }
