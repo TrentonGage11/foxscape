@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 CUSTOM = HERE / "custom"
@@ -54,6 +54,11 @@ def branding(src, name, app_id):
             picture.save(path)
         elif path.name in ("firefox.ico", "firefox64.ico", "pbmode.ico", "newtab.ico", "newwindow.ico"):
             icon(256).save(path, sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
+        elif path.name in ("document.ico", "document_pdf.ico"):
+            page = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+            ImageDraw.Draw(page).rounded_rectangle((36, 8, 220, 248), 14, fill="#f4fffc", outline="#0f6f86", width=6)
+            page.alpha_composite(icon(136), (60, 60))
+            page.save(path, sizes=[(s, s) for s in (16, 32, 48, 256)])
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 60" width="400" height="60">'
            '<text x="200" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" '
            f'fill="context-fill #eef0ff">{name}</text></svg>\n')
@@ -75,6 +80,26 @@ def identity(src, app_id):
             f'imply_option("MOZ_APP_VENDOR", "{app_id}")\nimply_option("MOZ_APP_PROFILE", "{app_id}")\n'
             # Websites get the same name as from any Firefox: otherwise some send a basic page, and the visitor stands out.
             'imply_option("MOZ_APP_UA_NAME", "Firefox")\n')
+
+
+def file_details(src, name):
+    # What Windows shows as the maker of the program. The copyright line stays.
+    path = src / "browser" / "app" / "module.ver"
+    text = path.read_bytes()
+    for old, new in ((b"WIN32_MODULE_COMPANYNAME=Mozilla Corporation", f"WIN32_MODULE_COMPANYNAME={name}"),
+                     (b"WIN32_MODULE_TRADEMARKS=Firefox is a Trademark of The Mozilla Foundation.",
+                      "WIN32_MODULE_TRADEMARKS=Not officially associated with Mozilla or its products.")):
+        if text.count(old) != 1:
+            sys.exit(f"{path}: expected 1 of {old!r}")
+        text = text.replace(old, new.encode())
+    path.write_bytes(text)
+
+
+def defaults(src):
+    # The browser never adds itself to Windows startup and doesn't offer Mozilla's logos as its icon.
+    prefs = src / "browser" / "app" / "profile" / "firefox.js"
+    for pref in ("browser.startup.windowsLaunchOnLogin.enabled", "browser.shell.customIcon.enabled"):
+        replace(prefs, f'pref("{pref}", true);', f'pref("{pref}", false);')
 
 
 def pages(src):
@@ -108,6 +133,8 @@ def main():
         sys.exit("id: this name is taken by Mozilla")
     branding(src, name, app_id)
     identity(src, app_id)
+    file_details(src, name)
+    defaults(src)
     pages(src)
     look(src)
     (src / "mozconfig").write_text((HERE / "mozconfig").read_text(encoding="utf-8").replace("@ID@", app_id),
