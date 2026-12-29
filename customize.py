@@ -72,7 +72,9 @@ def branding(src, name, app_id):
 def identity(src, app_id):
     # Keeps the profile and registry entries apart from an installed Firefox.
     replace(src / "browser" / "moz.configure", 'imply_option("MOZ_APP_VENDOR", "Mozilla")\n',
-            f'imply_option("MOZ_APP_VENDOR", "{app_id}")\nimply_option("MOZ_APP_PROFILE", "{app_id}")\n')
+            f'imply_option("MOZ_APP_VENDOR", "{app_id}")\nimply_option("MOZ_APP_PROFILE", "{app_id}")\n'
+            # Websites get the same name as from any Firefox: otherwise some send a basic page, and the visitor stands out.
+            'imply_option("MOZ_APP_UA_NAME", "Firefox")\n')
 
 
 def pages(src):
