@@ -19,15 +19,17 @@ FoxScape is not officially associated with Mozilla or its products.
 ## Build it
 
 GitHub builds the Windows version after each change on `main`, or by hand under **Actions > Build >
-Run workflow**. The finished zip is at the bottom of the run's page. Unpack it anywhere and start
-`foxscape.exe`.
+Run workflow**, and publishes it under **Releases**. Unpack the zip anywhere and start `foxscape.exe`.
 
 The steps are in `.github/workflows/build.yml`: get Mozilla's source, run `customize.py`, compile,
-run `finish.py`.
+run `finish.py`, sign the update, try both on Windows (`tests/try_browser.py`), publish.
 
 ## Good to know
 
-- There are no automatic updates yet: security fixes only arrive with a new build.
+- It updates itself: once a day GitHub looks for a new Firefox version, builds it, tries it on Windows and
+  publishes it under **Releases**. The browser looks there once a day too, and only accepts files signed
+  with the key that belongs to `custom/update-cert.der`. The key is the repository's secret `UPDATE_KEY`.
+- GitHub stops the daily check after 60 days without activity in the repository, and sends an e-mail before.
 - The program isn't signed, so Windows warns on the first start.
 - Google's list of dangerous sites (Safe Browsing) needs a key from Google, which this build doesn't have.
 

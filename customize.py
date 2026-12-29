@@ -102,6 +102,17 @@ def defaults(src):
         replace(prefs, f'pref("{pref}", true);', f'pref("{pref}", false);')
 
 
+def updates(src, app_id, releases):
+    # The updater only accepts files signed with the key that belongs to this certificate.
+    updater = src / "toolkit" / "mozapps" / "update" / "updater"
+    for name in ("release_primary.der", "release_secondary.der"):
+        if not (updater / name).exists():
+            sys.exit(f"{updater / name} is missing: Mozilla changed the updater")
+        shutil.copy(CUSTOM / "update-cert.der", updater / name)
+    prefs = src / "browser" / "branding" / app_id / "pref" / "firefox-branding.js"
+    replace(prefs, "https://nightly.mozilla.org", releases, 2)
+
+
 def pages(src):
     for name in ("start.html", "start.css", "start.js"):
         target = src / "browser" / "base" / "content" / name
@@ -135,6 +146,7 @@ def main():
     identity(src, app_id)
     file_details(src, name)
     defaults(src)
+    updates(src, app_id, settings["releases"])
     pages(src)
     look(src)
     (src / "mozconfig").write_text((HERE / "mozconfig").read_text(encoding="utf-8").replace("@ID@", app_id),

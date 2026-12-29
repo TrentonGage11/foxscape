@@ -13,8 +13,10 @@ HERE = Path(__file__).resolve().parent
 def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    app_id = json.loads((HERE / "browser.json").read_text(encoding="utf-8"))["id"]
+    settings = json.loads((HERE / "browser.json").read_text(encoding="utf-8"))
+    app_id = settings["id"]
     policies = (HERE / "custom" / "policies.json").read_text(encoding="utf-8")
+    policies = policies.replace("@RELEASES@", settings["releases"])
     json.loads(policies)
     with zipfile.ZipFile(sys.argv[1]) as old, zipfile.ZipFile(sys.argv[2], "w", zipfile.ZIP_DEFLATED) as new:
         names = old.namelist()

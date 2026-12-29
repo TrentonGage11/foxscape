@@ -20,6 +20,8 @@
     },
     "EnableTrackingProtection": { "Category": "strict" },
     "HttpsOnlyMode": "enabled",
+    "AppUpdateURL": "@RELEASES@/latest/download/update.xml",
+    "BackgroundAppUpdate": false,
     "DisableTelemetry": true,
     "DisableFirefoxStudies": true,
     "DontCheckDefaultBrowser": true,

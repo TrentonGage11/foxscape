@@ -15,8 +15,11 @@ ac_add_options --disable-tests
 ac_add_options --disable-crashreporter
 ac_add_options --enable-update-channel=release
 
-# Updates come from this repository, not from Mozilla.
-ac_add_options --disable-updater
+# Updates come from this repository, not from Mozilla. The channel name keeps
+# the updates of other browsers out.
+ac_add_options --enable-updater
+export MAR_CHANNEL_ID=@ID@-release
+export ACCEPTED_MAR_CHANNEL_IDS=@ID@-release
 ac_add_options --disable-maintenance-service
 ac_add_options --disable-default-browser-agent
 
