@@ -14,10 +14,6 @@
         "private_browsing": true
       }
     },
-    "SanitizeOnShutdown": {
-      "Cache": true, "Cookies": true, "Downloads": true, "FormData": true,
-      "History": true, "Sessions": true, "SiteSettings": false, "OfflineApps": true
-    },
     "EnableTrackingProtection": { "Category": "strict" },
     "HttpsOnlyMode": "enabled",
     "AppUpdateURL": "@RELEASES@/latest/download/update.xml",
@@ -25,8 +21,7 @@
     "DisableTelemetry": true,
     "DisableFirefoxStudies": true,
     "DontCheckDefaultBrowser": true,
-    "OfferToSaveLogins": false,
-    "PasswordManagerEnabled": false,
+    "OfferToSaveLoginsDefault": false,
     "GenerativeAI": { "Enabled": false },
     "UserMessaging": {
       "ExtensionRecommendations": false, "FeatureRecommendations": false,
