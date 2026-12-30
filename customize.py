@@ -23,8 +23,8 @@ def replace(path, old, new, count=1):
     path.write_text(text.replace(old, new), encoding="utf-8")
 
 
-def icon(size):
-    return Image.open(CUSTOM / "icon.png").convert("RGBA").resize((size, size), Image.LANCZOS)
+def icon(size, file="icon.png"):
+    return Image.open(CUSTOM / file).convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
 def branding(src, name, app_id):
@@ -45,15 +45,17 @@ def branding(src, name, app_id):
 
     # Every picture keeps its size and format, with your icon in the middle.
     for path in sorted(folder.rglob("*")):
+        private = path.name == "pbmode.ico" or "private" in path.name.lower()
+        file = "icon-private.png" if private else "icon.png"
         if path.suffix == ".png":
             with Image.open(path) as old:
                 width, height = old.size
             side = min(width, height)
             picture = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-            picture.paste(icon(side), ((width - side) // 2, (height - side) // 2))
+            picture.paste(icon(side, file), ((width - side) // 2, (height - side) // 2))
             picture.save(path)
         elif path.name in ("firefox.ico", "firefox64.ico", "pbmode.ico", "newtab.ico", "newwindow.ico"):
-            icon(256).save(path, sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
+            icon(256, file).save(path, sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
         elif path.name in ("document.ico", "document_pdf.ico"):
             page = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
             ImageDraw.Draw(page).rounded_rectangle((36, 8, 220, 248), 14, fill="#f4fffc", outline="#0f6f86", width=6)

@@ -11,6 +11,7 @@ FoxScape is not officially associated with Mozilla or its products.
 | --- | --- |
 | Name | `browser.json` |
 | Icon | `custom/icon.png` (1024 x 1024) |
+| Icon of private windows | `custom/icon-private.png` (1024 x 1024) |
 | Colors of the window | `custom/look.css` |
 | Start page | `custom/start.html`, `start.css`, `start.js` |
 | Privacy settings and extensions | `custom/policies.json` ([all settings](https://firefox-admin-docs.mozilla.org/reference/policies/)) |
