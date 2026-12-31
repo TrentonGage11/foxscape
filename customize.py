@@ -140,6 +140,14 @@ def about_window(src):
         replace(window, old, ' hidden="true"' + old)
 
 
+def file_types(src):
+    """Offers the browser for these too in Windows' Default apps."""
+    line = '  WriteRegStr ${RegKey} "$0\\Capabilities\\FileAssociations" "%s"   "Firefox%s$2"\n'
+    replace(src / "browser" / "installer" / "windows" / "nsis" / "shared.nsh", line % (".pdf", "PDF"),
+            line % (".pdf", "PDF") + "".join(line % (t, "HTML") 
+                                          for t in (".xml", ".xsl", ".xslt", ".xsd", ".rdf", ".rss", ".atom", ".json")))
+
+
 def look(src):
     css = src / "browser" / "themes" / "shared" / "browser-shared.css"
     css.write_text(css.read_text(encoding="utf-8") + "\n" + (CUSTOM / "look.css").read_text(encoding="utf-8"),
@@ -165,6 +173,7 @@ def main():
     updates(src, app_id, settings["releases"])
     pages(src)
     about_window(src)
+    file_types(src)
     look(src)
     (src / "mozconfig").write_text((HERE / "mozconfig").read_text(encoding="utf-8").replace("@ID@", app_id),
                                    encoding="utf-8")
