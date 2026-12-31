@@ -126,6 +126,20 @@ def pages(src):
     replace(src / "browser" / "base" / "jar.mn", line, line + new)
 
 
+def about_window(src):
+    """Says who makes what: Mozilla makes the code, not this browser."""
+    ftl = src / "browser" / "locales" / "en-US" / "browser" / "aboutDialog.ftl"
+    replace(ftl, "community-2 = { -brand-short-name } is designed by ",
+            "community-2 = { -brand-short-name } is a personal browser, not made or supported by Mozilla. "
+            "It is built from the open source code of ")
+    replace(ftl, "helpus = Want to help? ", "helpus = Want to help Mozilla? ")
+    # The rules and the feedback page there are for Firefox itself.
+    window = src / "browser" / "base" / "content" / "aboutDialog.xhtml"
+    for old in (' data-l10n-id="bottom-links-terms"/>', ' data-l10n-id="bottom-links-privacy"/>',
+                ' data-l10n-id="aboutdialog-submit-feedback"/>'):
+        replace(window, old, ' hidden="true"' + old)
+
+
 def look(src):
     css = src / "browser" / "themes" / "shared" / "browser-shared.css"
     css.write_text(css.read_text(encoding="utf-8") + "\n" + (CUSTOM / "look.css").read_text(encoding="utf-8"),
@@ -150,6 +164,7 @@ def main():
     defaults(src)
     updates(src, app_id, settings["releases"])
     pages(src)
+    about_window(src)
     look(src)
     (src / "mozconfig").write_text((HERE / "mozconfig").read_text(encoding="utf-8").replace("@ID@", app_id),
                                    encoding="utf-8")
